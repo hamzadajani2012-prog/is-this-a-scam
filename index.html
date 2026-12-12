@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Is this a scam?</title>
+<meta name="claude:search" content="A free scam checker website. Paste a suspicious text message or email and it highlights the red flags, like urgent threats, gift cards, odd links and requests for codes, then says in big letters whether it looks safe, risky or like a scam, with what to do next and where to report it. Big readable text, a read-aloud button and example scams to try.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Patrick+Hand&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121419);--alt:light-dark(#f3f1ea,#1a1d24);--card:light-dark(#ffffff,#20232c);--ink:light-dark(#111318,#f4f3ee);--soft:light-dark(#454a57,#c0c3cf);--line:light-dark(#d8d4c8,#3a3e4b);
+--tape:#ffd23f;--red:light-dark(#c8231b,#ff6b5e);--redbg:light-dark(#fde4e1,#3d1a17);--amb:light-dark(#9a5a00,#ffbe55);--ambbg:light-dark(#fff1d0,#3a2a10);--grn:light-dark(#15773a,#4fd389);--grnbg:light-dark(#dff3e5,#14301f);--mark:light-dark(#ffe066,#7a5c00)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 "Atkinson Hyperlegible",Verdana,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.06}
+a{color:inherit}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:52px;border-radius:14px}
+:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+.band{padding-block:56px}
+.band h2{font-size:clamp(32px,5vw,48px);margin-bottom:12px}
+.lead{color:var(--soft);max-width:44ch;margin:0}
+.tape{height:16px;background:repeating-linear-gradient(-45deg,var(--tape) 0 22px,#111318 22px 44px)}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px}
+.hand{font-family:"Patrick Hand","Comic Sans MS",cursive;font-weight:400}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.squig{display:block;width:min(260px,70%);height:14px;margin:2px 0 14px;color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--ink);padding-top:env(safe-area-inset-top)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1em;text-decoration:none}
+.logo svg{width:42px;height:42px}
+.links{display:flex;gap:22px;font-weight:700;font-size:.85em}
+.links a{text-decoration:none}.links a:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:860px){.links{display:none}}
+.go{background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;border-radius:14px;padding:12px 18px;font-size:.85em}
+</style>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="var(--tape)" stroke="var(--ink)" stroke-width="4"/><path d="M30 30l13 13" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M20 12v10M20 27v.5" stroke="#111318" stroke-width="4" stroke-linecap="round"/></svg>Is this a scam?</a>
+  <span class="links"><a href="#check">Check a message</a><a href="#why">Why it matters</a><a href="#common">Common scams</a><a href="#do">What to do</a><a href="#faq">Questions</a></span>
+  <a class="go" href="#check">Check now</a>
+</div></nav>
+<div class="tape" id="top"></div>
+
+<style>
+.hero{padding-block:40px 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;align-items:start}
+@media(max-width:920px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(42px,6.5vw,76px);line-height:1}
+.hero h1 span{color:var(--red)}
+.hero .lead{margin-top:16px;font-size:1.05em}
+.note{margin-top:20px;background:light-dark(#fff7c2,#3a3418);padding:16px 18px 12px;border-radius:4px;transform:rotate(-1.2deg);box-shadow:3px 4px 0 light-dark(#0000001a,#0006);max-width:30em;position:relative}
+.note::before{content:"";position:absolute;top:-12px;left:40%;width:90px;height:24px;background:light-dark(#ffffffb0,#ffffff30);transform:rotate(3deg);box-shadow:0 1px 2px #0002}
+.note p{margin:0}.sig{font-size:1.4em;text-align:right;margin-top:4px!important}
+.arrow{display:flex;align-items:center;gap:6px;margin-top:22px;color:var(--red);font-size:1.6em;line-height:1}
+.arrow svg{width:120px;height:60px;flex:none}
+@media(max-width:920px){.arrow svg{transform:rotate(70deg);width:70px}}
+.ticks{display:grid;gap:8px;margin-top:22px;font-weight:700}
+.ticks span{display:flex;gap:10px;align-items:center}
+.ticks svg{width:26px;height:26px;flex:none;color:var(--grn)}
+.tool{background:var(--alt);border:3px solid var(--ink);border-radius:10px 22px 14px 26px;padding:18px;display:grid;gap:14px;box-shadow:7px 8px 0 var(--ink);transform:rotate(.4deg)}
+.tool label{font-weight:700;font-size:1.05em}
+.tool textarea{width:100%;min-height:170px;resize:vertical;border:3px solid var(--line);border-radius:16px;padding:14px;background:var(--card);font-size:max(17px,.95em);line-height:1.45}
+.tool textarea:focus{border-color:var(--ink);outline:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.check{background:var(--red);color:#fff;border:0;font-weight:700;font-size:1.15em;min-height:64px;padding:0 28px;flex:1 1 220px}
+.clear{background:none;border:3px solid var(--line);padding:0 18px;font-weight:700}
+.ex{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.8em}
+.ex b{color:var(--soft)}
+.ex button{min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:4px 14px;font-weight:700}
+.priv{font-size:.75em;color:var(--soft);margin:0;display:flex;gap:8px;align-items:center}
+.priv svg{width:20px;height:20px;flex:none}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Got a weird text? <span>Check it here first.</span></h1>
+    <p class="lead">Made for grandparents, and anyone who gets texts they're not sure about. Paste it in the box before you tap anything. It shows you the tricks scammers use, in plain words.</p>
+    <div class="ticks" id="ticks"></div>
+    <p class="arrow hand">paste it over here<svg viewBox="0 0 120 60" aria-hidden="true"><path d="M4 40 C30 10, 70 8, 110 30" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M96 18 L111 31 L93 38" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+  </div>
+
+  <div class="tool" id="check">
+    <label for="msg">Paste the text or email here 👇</label>
+    <textarea id="msg" placeholder="Copy the text or email and paste it in this box…" spellcheck="false"></textarea>
+    <div class="row"><button class="check" type="button" id="go">Check this message</button><button class="clear" type="button" id="clr">Clear</button></div>
+    <div class="ex"><b>Try an example:</b><span id="exs" class="row" style="gap:8px"></span></div>
+    <p class="priv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>What you paste never leaves your device. Nothing is saved or sent.</p>
+
+    <style>
+    .res{border-radius:20px;border:4px solid var(--c);background:var(--cbg);padding:18px;display:grid;gap:14px;scroll-margin-top:90px}
+    .verdict{display:flex;align-items:center;gap:14px}
+    .verdict svg{width:64px;height:64px;flex:none;color:var(--c)}
+    .verdict b{font-size:clamp(30px,4.6vw,42px);line-height:1.05;color:var(--c);display:block}
+    .verdict span{color:var(--soft)}
+    .meter{height:16px;border-radius:9px;background:var(--line);overflow:hidden}
+    .meter i{display:block;height:100%;background:var(--c);border-radius:9px;transition:width .5s}
+    .flags{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+    .flags li{background:var(--card);border-radius:14px;padding:12px 14px;border-left:8px solid var(--c);display:grid;gap:2px}
+    .flags li b{font-size:1em}
+    .flags li span{color:var(--soft);font-size:.85em}
+    .quote{background:var(--card);border-radius:14px;padding:12px 14px;font-size:.9em;white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;border:2px dashed var(--line)}
+    mark{color:inherit;font-weight:700;padding:0 3px;margin:0 -1px;border-radius:2px 8px 3px 10px;background:linear-gradient(100deg,transparent 0 .4em,var(--mark) .4em calc(100% - .3em),transparent calc(100% - .3em)) 0 .2em/100% 75% no-repeat,linear-gradient(97deg,var(--mark),var(--mark)) .15em .35em/calc(100% - .3em) 60% no-repeat;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+    .todo{margin:0;padding-left:1.2em;display:grid;gap:6px}
+    .say{border:3px solid var(--ink);background:var(--card);font-weight:700;padding:0 16px;display:inline-flex;align-items:center;gap:8px}
+    .say svg{width:24px;height:24px}
+    </style>
+    <div class="res" id="res" hidden aria-live="polite"></div>
+  </div>
+</div></section>
+
+<style>
+.stats{background:#111318;color:#f4f3ee;padding-block:56px}
+.stats h2{color:#fff}
+.stats .lead{color:#c9cbd3}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+@media(max-width:820px){.nums{grid-template-columns:minmax(0,1fr)}}
+.num{border-top:5px solid var(--tape);padding-top:14px;display:grid;gap:6px}
+.num b{font-size:clamp(44px,6vw,64px);line-height:1;color:var(--tape)}
+.num span{font-size:.95em}
+.grow{margin-top:34px;display:grid;gap:12px;max-width:760px}
+.grow p{margin:0;font-weight:700}
+.gbar{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:12px;align-items:center}
+.gbar i{display:block;height:44px;border-radius:6px;background:#ff6b5e;position:relative}
+.gbar i em{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:700;color:#111318}
+.gbar span{color:#c9cbd3;font-weight:700}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 30px;margin-top:30px}
+@media(max-width:820px){.why{grid-template-columns:minmax(0,1fr)}}
+.why li{margin:0}
+.stats .src{color:#a9acb7}.stats .src a{color:#fff}
+</style>
+<section class="stats" id="why"><div class="wrap">
+  <h2>Older people lose the most money to scams</h2>
+  <p class="lead">Scammers go after grandparents on purpose. These are real numbers from the FBI and the FTC.</p>
+  <div class="nums">
+    <div class="num"><b>$7.7 billion</b><span>lost by Americans 60 and older in 2025, more than any other age group. That's about 60% more than the year before.</span></div>
+    <div class="num"><b>201,266</b><span>scam complaints from people 60 and older to the FBI in 2025.</span></div>
+    <div class="num"><b>$2,000</b><span>was the typical loss for people 80 and older who reported a scam to the FTC in 2025, the highest of any age group.</span></div>
+  </div>
+  <div class="grow">
+    <p>Money older adults reported losing to scams (FTC)</p>
+    <div class="gbar"><span>2020</span><i style="width:20%"><em>$600M</em></i></div>
+    <div class="gbar"><span>2025</span><i style="width:100%"><em>$3 billion</em></i></div>
+  </div>
+  <ul class="why"><li><b>Tech support pop-ups.</b> A fake "virus" warning with a number to call.</li><li><b>Fake government calls.</b> People pretending to be Medicare, Social Security or the IRS.</li><li><b>"You won a prize."</b> Lotteries and sweepstakes you never entered.</li><li><b>Romance and "wrong number" chats</b> that turn into asking for money.</li></ul>
+  <p class="src">The FTC says older adults are more likely than younger people to lose money to tech support, prize, romance and government impersonation scams. FBI numbers are from its 2025 Internet Crime Report, as covered by <a href="https://www.aarp.org/money/scams-fraud/fbi-ftc-report-2025-losses.html">AARP</a>. FTC numbers are from its <a href="https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-issues-annual-report-congress-agencys-actions-protect-older-adults">Protecting Older Consumers 2025–2026 report</a>. Only scams people report get counted, so the real totals are higher.</p>
+</div></section>
+
+<style>
+.alt{background:var(--alt)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.cards{grid-template-columns:minmax(0,1fr)}}
+.sc{background:var(--card);border:2px solid var(--line);border-radius:6px;display:flex;flex-direction:column;position:relative;box-shadow:2px 3px 0 light-dark(#00000014,#0005)}
+.sc:nth-child(3n+1){transform:rotate(-1.1deg)}.sc:nth-child(3n+2){transform:rotate(.8deg)}.sc:nth-child(3n){transform:rotate(-.4deg)}
+.sc::before{content:"";position:absolute;top:-11px;left:50%;margin-left:-40px;width:80px;height:22px;background:light-dark(#f3e7a8cc,#6b5f2acc);transform:rotate(-2deg)}
+.cards{gap:26px 20px!important}
+.sc .bub{margin:16px 16px 0;background:light-dark(#e9e9ee,#2d313c);border-radius:18px 18px 18px 6px;padding:12px 14px;font-size:.8em;line-height:1.4}
+.sc .bub mark{font-weight:400}
+.sc div.t{padding:14px 16px 18px;display:grid;gap:4px}
+.sc h3{font-size:1.05em}
+.sc p{margin:0;color:var(--soft);font-size:.8em}
+.src{font-size:.7em;color:var(--soft);margin:20px 0 0}
+</style>
+<section class="band alt" id="common"><div class="wrap">
+  <h2>Scams to watch out for</h2><svg class="squig" viewBox="0 0 260 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 Q20 2 38 8 T74 8 T110 7 T146 9 T182 6 T218 9 T256 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+  <p class="lead">The texts people report the most, plus the ones that hit grandparents hardest. I marked the tricks in yellow.</p>
+  <div class="cards" id="cards"></div>
+  <p class="src">Partly based on the FTC's <a href="https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2025/04/top-text-scams-2024">top text scams report</a>. Example messages are made up.</p>
+</div></section>
+
+<style>
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+@media(max-width:820px){.dos{grid-template-columns:minmax(0,1fr)}}
+.do{border-radius:3px;padding:24px 22px;display:grid;gap:12px;align-content:start;box-shadow:3px 5px 0 light-dark(#0000001a,#0006)}
+.dos .do:first-child{transform:rotate(-.8deg)}.dos .do:last-child{transform:rotate(.7deg)}
+.do h3{font-size:1.3em;display:flex;align-items:center;gap:10px}
+.do h3 svg{width:40px;height:40px;flex:none}
+.do ol{margin:0;padding-left:1.3em;display:grid;gap:8px}
+.big{font-size:1.5em;font-weight:700;user-select:all}
+</style>
+<section class="band" id="do"><div class="wrap">
+  <h2>What to do</h2><svg class="squig" viewBox="0 0 260 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 Q24 3 46 9 T90 7 T134 9 T178 6 T222 9 T256 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+  <div class="dos">
+    <div class="do" style="background:var(--ambbg)"><h3 style="color:var(--amb)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>If you think it's a scam</h3>
+      <ol><li>Don't tap any link and don't reply, not even "STOP."</li><li>If it says it's your bank or a company, call the number on your card or their real website. Never use the number in the message.</li><li>Forward the text to <b class="big">7726</b> (that spells SPAM). Your phone company uses it to block scammers.</li><li>Report it at <a href="https://reportfraud.ftc.gov/">ReportFraud.ftc.gov</a>, then delete it.</li></ol></div>
+    <div class="do" style="background:var(--redbg)"><h3 style="color:var(--red)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>If you already paid or gave info</h3>
+      <ol><li>Call your bank or card company right away. Tell them it was a scam.</li><li>Change any password you typed in, and turn on 2-step sign-in.</li><li>Call the free AARP Fraud Watch helpline. Anyone can call, not just members:<br><span class="big">877-908-3360</span><br><span style="color:var(--soft);font-size:.85em">Monday to Friday, 8 AM to 8 PM Eastern.</span></li><li>Tell a family member. Scammers count on you keeping it secret.</li></ol></div>
+  </div>
+</div></section>
+
+<style>
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 34px;margin-top:18px}
+@media(max-width:820px){.qa{grid-template-columns:minmax(0,1fr)}}
+.qa details{border-bottom:3px solid var(--line);padding:12px 0}
+.qa summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font-size:1.4em}.qa details[open] summary::after{content:"−"}
+.qa p{margin:6px 0 0;color:var(--soft);font-size:.9em}
+</style>
+<section class="band alt" id="faq"><div class="wrap">
+  <h2>Questions you might have</h2><svg class="squig" viewBox="0 0 260 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 Q22 2 42 8 T82 8 T122 6 T162 9 T202 7 T256 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+  <div class="qa">
+    <details><summary>Can this tell me for sure?</summary><p>No. It looks for the tricks scammers use most. A clever scam can slip past it, and a real message can trip it. When in doubt, call the company using a number you already trust.</p></details>
+    <details><summary>Is what I paste private?</summary><p>Yes. The checking happens on your own phone or computer. Nothing is sent anywhere or saved.</p></details>
+    <details><summary>A text says it's from my bank. Is it real?</summary><p>Banks don't text you a link to "verify" your account or ask for your PIN or the code they just sent. Call the number on the back of your card.</p></details>
+    <details><summary>Why do scammers want gift cards?</summary><p>Because once you share the numbers on the back, the money is gone and almost impossible to get back. Real companies and the government never ask you to pay with gift cards.</p></details>
+    <details><summary>Someone says they're my grandkid in trouble.</summary><p>Hang up and call your grandkid or their parent on the number you already have. Scammers use fake voices and say "don't tell Mom."</p></details>
+    <details><summary>What's 7726?</summary><p>It's a free number your phone company runs. Forward a scam text there and they use it to block that scammer for everyone.</p></details>
+  </div>
+</div></section>
+
+<style>
+.foot{background:#111318;color:#f4f3ee;padding-block:36px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.foot p{margin:0;font-size:.8em;opacity:.8}
+</style>
+<div class="tape"></div>
+<footer class="foot"><div class="wrap"><div><b style="font-size:1.2em">Is this a scam?</b><p>Made by Hamza in 9th grade. Free for everyone. Not connected to the FTC or AARP.</p></div><a class="go" style="background:var(--tape);color:#111318" href="#check">Check a message</a></div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$("ticks").innerHTML = ["Free, no sign-up", "Shows you what's fishy", "Tells you who to call"].map(s => `<span>${TICK}${s}</span>`).join("");
+
+/* red flags: [id, weight, title, why, patterns] */
+const RULES = [
+  ["gift", 4, "Asks for gift cards, crypto or a wire transfer", "Real companies and the government never ask you to pay this way. Once it's sent, the money is gone.",
+    [/gift ?cards?/gi, /(itunes|apple|google play|steam|target|walmart|amazon) (gift )?cards?/gi, /bitcoin|crypto(currency)?|\bbtc\b|usdt/gi, /wire (the )?(money|funds|transfer)/gi, /western union|moneygram/gi, /\b(zelle|cash ?app|venmo) (it|me|the|payment)/gi]],
+  ["code", 4, "Asks for a code, password or PIN", "Nobody real will ask you to read back a code they just texted you. That code unlocks your account.",
+    [/(verification|security|one[- ]time|6[- ]digit|login) code/gi, /\b(send|share|read|give|tell) (me |us )?(the |your |that )?code/gi, /\bpassword\b/gi, /\bpin( number)?\b/gi]],
+  ["info", 3, "Asks for private information", "Scammers want your Social Security number, bank details or card number to steal money or your identity.",
+    [/social security( number)?|\bssn\b/gi, /(bank|checking) account( number)?|routing number/gi, /(card|credit card|debit card) (number|details|info)/gi, /date of birth|mother'?s maiden/gi, /(confirm|verify|update) (your )?(account|identity|information|details|billing)/gi]],
+  ["link", 3, "Has a link to tap", "Scam texts almost always want you to tap a link to a fake website. Go to the real site yourself instead.",
+    [/\bhttps?:\/\/[^\s]+/gi, /\bwww\.[^\s]+/gi, /\b[a-z0-9-]+\.(com|net|org|info|top|xyz|icu|live|online|site|club|vip|shop|click|link|cc|co|io|me)(\/[^\s]*)?/gi]],
+  ["shorty", 3, "Uses a hidden or odd web address", "Short links and strange endings like .top or .xyz hide where the link really goes.",
+    [/\b(bit\.ly|tinyurl\.com|t\.co|rb\.gy|cutt\.ly|is\.gd|shorturl\.at|tiny\.cc)\/[^\s]*/gi, /\b[a-z0-9-]+\.(top|xyz|icu|live|vip|click|shop|cc|buzz|cyou)\b[^\s]*/gi, /amaz0n|paypa1|app1e|micros0ft|g00gle|usps-[a-z]|wellsfarg0/gi]],
+  ["rush", 2, "Tries to rush you", "Scammers make you panic so you act before you think. Real companies give you time.",
+    [/\b(urgent|immediately|right away|act now|asap|final (notice|warning)|last chance)\b/gi, /within (\d+|twenty[- ]four|24|48) ?(hours|hrs|minutes|mins)/gi, /\b(today only|expires? (today|soon)|before it'?s too late)\b/gi]],
+  ["threat", 3, "Threatens you", "Talk of arrest, lawsuits or shutting off your account is meant to scare you into paying.",
+    [/\b(arrest(ed)?|warrant|police|lawsuit|legal action|jail|deport(ed|ation)?)\b/gi, /(account|card|service) (has been |will be |is )?(suspended|locked|closed|frozen|disabled|deactivated)/gi, /\b(penalt(y|ies)|late fee)\b/gi, /(files|data|photos|computer) will be (lost|deleted|locked|erased)/gi, /do not (turn off|shut down|restart|close)/gi]],
+  ["phone", 2, "Gives you a number to call", "Scammers put their own phone number in the message. Only call numbers you already know, like the one on your card.",
+    [/(call|dial|contact)[^.\n]{0,25}\b1?[-. (]*\d{3}[-. )]*\d{3}[-. ]?\d{4}\b/gi]],
+  ["delivery", 2, "Fake package problem", "Fake delivery texts were the most reported text scam to the FTC. Real carriers don't text a link to pay a fee.",
+    [/\b(usps|ups|fedex|dhl|postal service)\b/gi, /(package|parcel|shipment|delivery)( could not| couldn'?t| was not| is on hold| failed| attempt)/gi, /(incomplete|update|confirm) (your )?(address|shipping)/gi, /redeliver(y)?/gi]],
+  ["toll", 2, "Fake unpaid toll", "Fake toll texts ask you to pay a small fee on a lookalike site to steal your card.",
+    [/(unpaid|outstanding|overdue) toll/gi, /\b(e-?zpass|fastrak|sunpass|toll services?|toll road)\b/gi]],
+  ["bank", 2, "Fake fraud alert", "Texts saying 'did you make this purchase?' often lead to a fake bank agent who asks you to move money.",
+    [/suspicious (activity|transaction|login|purchase|charge)/gi, /did you (make|authorize|attempt)/gi, /reply (yes|no|y|n|1|2)\b/gi, /unusual (activity|sign[- ]in)/gi]],
+  ["prize", 3, "Says you won something", "If you didn't enter, you didn't win. Prizes that need a fee or your info are scams.",
+    [/\b(congratulations|congrats)\b/gi, /you('ve| have)? (won|been selected|been chosen)/gi, /\b(lottery|sweepstakes|jackpot|claim your (prize|reward|gift))\b/gi, /free (iphone|gift|money|cash)/gi]],
+  ["job", 2, "Too-good job offer", "Job and 'task' scams promise easy money, then ask you to pay or 'invest' first.",
+    [/(earn|make) \$?\d[\d,]* ?(\/|a |per )?(day|hour|week|daily)/gi, /\b(work from home|remote (job|position)|part[- ]time job|daily pay|recruiter)\b/gi, /\btasks?\b.{0,30}\b(earn|commission|pay)/gi]],
+  ["gov", 3, "Pretends to be the government", "The IRS, Social Security and Medicare don't text or call out of the blue asking for money or info.",
+    [/\b(irs|internal revenue|social security administration|ssa|medicare|dmv|department of)\b/gi, /(tax|stimulus) (refund|payment|owed)/gi]],
+  ["family", 4, "'Family emergency' trick", "Scammers pretend to be a grandkid or relative in trouble and beg you to keep it secret.",
+    [/\b(grandma|grandpa|nana|papa|grandmother|grandfather)\b.{0,40}\b(it'?s me|help|trouble)/gi, /\b(bail|in jail|been in an accident|hospital)\b/gi, /don'?t tell (mom|dad|anyone|my parents)/gi, /new (phone|number)/gi]],
+  ["money", 2, "Talks about sending money", "Any message from someone you don't know that leads to sending money is a big warning sign.",
+    [/\b(send|transfer|pay) (me |us )?(the )?(money|\$|payment|fee)/gi, /\b(processing|release|customs|shipping) fee\b/gi, /\binvest(ment|ing)?\b.{0,30}(return|profit|guarantee)/gi, /guaranteed (return|profit)/gi, /refund/gi, /overpa(id|yment)/gi]],
+  ["tech", 4, "Fake tech support", "Microsoft, Apple and your bank never send pop-ups or texts telling you to call about a virus. Older adults lose a lot of money to this one.",
+    [/\b(virus|malware|hacked|infected|trojan)\b/gi, /(call|contact) (microsoft|apple|windows|norton|mcafee|geek squad|amazon) (support|help|now)/gi, /\b(tech(nical)? support|support team|help desk)\b/gi, /(subscription|renewal|order) (has been |was )?(renewed|charged|processed)/gi, /\b(norton|mcafee|geek squad)\b/gi, /remote access|anydesk|teamviewer/gi]],
+  ["stranger", 1, "Strange 'wrong number' or vague greeting", "'Wrong number' chats and 'Dear customer' greetings are how many scams start.",
+    [/\b(dear (customer|user|member|valued customer|sir|madam))\b/gi, /(sorry,? )?wrong number/gi, /^\s*(hi|hello|hey)[,!. ]*(is this|are you)\b/gi]]
+];
+
+function analyze(text){
+  const hits = [], spans = [];
+  for (const [id, w, title, why, pats] of RULES) {
+    let found = [];
+    for (const re of pats) { re.lastIndex = 0; let m; while ((m = re.exec(text))) { if (!m[0].trim()) { re.lastIndex++; continue; } found.push(m[0]); spans.push([m.index, m.index + m[0].length]); } }
+    if (found.length) hits.push({ id, w, title, why, found: [...new Set(found.map(s => s.trim()))].slice(0, 3) });
+  }
+  // a link only counts once between "link" and "shorty"
+  const ids = new Set(hits.map(h => h.id));
+  let score = hits.reduce((s, h) => s + h.w, 0);
+  if (ids.has("link") && (ids.has("rush") || ids.has("threat") || ids.has("delivery") || ids.has("toll") || ids.has("bank") || ids.has("prize"))) score += 2;
+  hits.sort((a, b) => b.w - a.w);
+  return { hits, score, spans };
+}
+function highlight(text, spans){
+  spans.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  const merged = []; for (const s of spans) { const l = merged[merged.length - 1]; if (l && s[0] <= l[1]) l[1] = Math.max(l[1], s[1]); else merged.push([...s]); }
+  let out = "", at = 0; for (const [a, b] of merged) { out += esc(text.slice(at, a)) + "<mark>" + esc(text.slice(a, b)) + "</mark>"; at = b; }
+  return out + esc(text.slice(at));
+}
+const ICONS = {
+  scam: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 4h20l18 18v20L42 60H22L4 42V22z" fill="currentColor"/><path d="M22 22l20 20M42 22L22 42" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>',
+  warn: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5l29 52H3z" fill="currentColor"/><path d="M32 24v15M32 47v1" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>',
+  ok: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="currentColor"/><path d="M19 33l9 9 18-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const SPEAK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const canSpeak = "speechSynthesis" in window;
+let spoken = "";
+function check(){
+  const text = $("msg").value.trim(), res = $("res");
+  if (!text) { res.hidden = false; res.style.cssText = "--c:var(--line);--cbg:var(--card)"; res.innerHTML = "<p style='margin:0;font-weight:700'>Paste a message in the box first.</p>"; return; }
+  const { hits, score, spans } = analyze(text);
+  const v = score >= 6 ? ["scam", "Probably a scam", "This has the tricks scammers use. Don't tap links or reply.", "var(--red)", "var(--redbg)"]
+          : score >= 2 ? ["warn", "Be careful", "Something about this looks off. Check with the company yourself before doing anything.", "var(--amb)", "var(--ambbg)"]
+          : ["ok", "Looks OK", "I didn't spot the usual scam tricks. If it asks for money or info later, check again.", "var(--grn)", "var(--grnbg)"];
+  const pct = Math.min(100, Math.round(score / 12 * 100));
+  const todo = v[0] === "ok" ? ["Still don't share codes, passwords or card numbers with anyone who messages you.", "If you don't know who sent it, it's fine to just ignore it."]
+    : ["Don't tap the link and don't reply.", "If it says it's a company or bank, call the number on your card or their real website.", "Forward the text to 7726, then delete it.", v[0] === "scam" ? "If you already paid or shared info, call your bank now, then the AARP helpline at 877-908-3360." : "Not sure? Show it to someone you trust before doing anything."];
+  spoken = `${v[1]}. ${v[2]} ` + (hits.length ? "Here's what we noticed. " + hits.map(h => h.title + ".").join(" ") : "") + " What to do. " + todo.join(" ");
+  res.hidden = false; res.style.cssText = `--c:${v[3]};--cbg:${v[4]}`;
+  res.innerHTML = `<div class="verdict">${ICONS[v[0]]}<div><b>${v[1]}</b><span>${v[2]}</span></div></div>
+    <div class="meter" role="img" aria-label="Scam signs: ${pct} out of 100"><i style="width:${Math.max(4, pct)}%"></i></div>
+    ${hits.length ? `<div><p style="margin:0 0 8px;font-weight:700">Here's what looks sketchy (${hits.length})</p><ul class="flags">${hits.map(h => `<li><b>${esc(h.title)}</b><span>${esc(h.why)}</span><span>Found: “${h.found.map(esc).join("”, “")}”</span></li>`).join("")}</ul></div>
+    <div><p style="margin:0 0 6px" class="hand"><span style="font-size:1.35em">I marked the fishy parts ↓</span></p><div class="quote">${highlight(text, spans)}</div></div>` : ""}
+    <div><p style="margin:0 0 6px;font-weight:700">What to do</p><ol class="todo">${todo.map(t => `<li>${esc(t)}</li>`).join("")}</ol></div>
+    <div class="row">${canSpeak ? `<button class="say" type="button" id="say">${SPEAK}Read it to me</button>` : ""}<span style="font-size:.75em;color:var(--soft)">This checker can't be 100% sure. When in doubt, call the company yourself.</span></div>`;
+  res.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+$("go").onclick = check;
+$("msg").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) check(); });
+$("clr").onclick = () => { $("msg").value = ""; $("res").hidden = true; $("msg").focus(); };
+document.addEventListener("click", e => { if (e.target.closest("#say") && canSpeak) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(spoken); u.rate = .9; speechSynthesis.speak(u); } catch {} } });
+
+/* examples (made up) */
+const EX = [
+  ["Package", "USPS: Your package could not be delivered due to an incomplete address. Update your address within 24 hours or it will be returned: https://usps-redelivery.top/track"],
+  ["Toll", "FasTrak Notice: You have an unpaid toll of $4.95. Pay today to avoid a $50 late fee and penalties: https://fastrak-pay.xyz"],
+  ["Bank alert", "BANK ALERT: Suspicious activity on your debit card. Did you attempt a purchase of $899.99 at BestBuy? Reply YES or NO. We will send you a verification code."],
+  ["Grandkid", "Grandma it's me, I have a new number. I was in an accident and need money for bail. Please don't tell Mom. Can you get Target gift cards and send me the numbers?"],
+  ["Virus pop-up", "WARNING: Your computer has been infected with a virus. Call Microsoft Support now at 1-800-555-0199. Do not turn off your computer or your files will be lost."],
+  ["Normal", "Hey! Dinner is at 6 at Grandma's this Sunday. Can you bring the salad?"]
+];
+$("exs").innerHTML = EX.map(([l], i) => `<button type="button" data-ex="${i}">${l}</button>`).join("");
+$("exs").onclick = e => { const b = e.target.closest("[data-ex]"); if (!b) return; $("msg").value = EX[+b.dataset.ex][1]; check(); };
+
+/* common scams cards */
+const CARDS = [
+  ["Fake package problem", "The most reported text scam. A fee or 'address update' link steals your card.", EX[0][1]],
+  ["Unpaid toll", "A tiny 'unpaid toll' charge and a lookalike pay site.", EX[1][1]],
+  ["Fake fraud alert", "'Did you make this purchase?' Then a fake bank agent calls and asks you to move money.", EX[2][1]],
+  ["Too-good job offer", "Easy money for 'tasks', until they ask you to put in your own money first.", "Hi! I'm a recruiter. Remote job, earn $300 a day doing simple tasks on your phone. Reply to start, training is free."],
+  ["'Wrong number'", "A friendly chat that turns into romance or an 'investment' tip.", "Hi, is this Jenny? Sorry wrong number! You seem nice though, where are you from?"],
+  ["Family emergency", "A 'grandkid' in trouble who needs money fast and secret.", EX[3][1]],
+  ["Fake virus warning", "A pop-up or email says your computer is hacked and gives you a number to call.", "WARNING: Your computer has been infected with a virus. Call Microsoft Support now at 1-800-555-0199. Do not turn off your computer or your files will be lost."],
+  ["Fake Medicare call", "Someone 'from Medicare' needs your number to send a new card.", "Medicare: Your benefits will be suspended. To get your new card, verify your Social Security number and date of birth within 24 hours."],
+  ["'You won!'", "A prize you never entered, but you have to pay a fee first.", "Congratulations! You have been selected to receive $5,000 in our sweepstakes. Pay the $49 processing fee with a gift card to claim your prize."]
+];
+$("cards").innerHTML = CARDS.map(([t, p, m]) => `<article class="sc"><div class="bub">${highlight(m, analyze(m).spans)}</div><div class="t"><h3>${t}</h3><p>${p}</p></div></article>`).join("");
+}
+</script>
+</body>
+</html>
